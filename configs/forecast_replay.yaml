@@ -1,0 +1,57 @@
+# Frozen public replay contract for the forecasting strand (claim TS-01).
+# Every value below was fixed in TD1/TD2/TDo1; the capstone replay only re-reads it.
+schema_version: 1
+claim_id: TS-01
+source_sessions: [TD1, TD2, TDo1]
+
+dataset:
+  dataset_id: esilv_advanced_ml_daily_demand_v1
+  development_csv: shared/datasets/daily_demand_development.csv
+  development_sha256: b275d65b07f447957dd01b2b2e5c0b23a7d96d9ee791b2edacfd4bfcab6e4765
+  development_rows: 1433
+  first_date: "2023-01-01"
+  last_date: "2026-12-03"
+  future_features_csv: shared/datasets/daily_demand_future_features.csv
+  future_features_sha256: 7ccbb7c0b3b9baae9186dfe420bed5fb1626fd87833fc7cc39cc489df9aa0708
+  target: demand_units
+
+release_artifact:
+  path: artifacts/final_forecast.csv
+  sha256: b828a4bec64dbee33d4dccf43dd18e8211593fbcd28751f8d0a5c161202f1246
+  columns: [date, forecast, lower_80, upper_80, lower_95, upper_95, model]
+  model: sarima_111_101_7
+  horizon_days: 28
+  first_date: "2026-12-04"
+  last_date: "2026-12-31"
+
+protocol:
+  # TD2 rolling-origin protocol: expanding window, same origins and horizon for every model.
+  origins: [1250, 1310, 1370]
+  horizon: 14
+  season: 7
+  # The seasonal-naive baseline needs no estimation, so it is recomputed exactly.
+  # ETS and SARIMA would need estimation; they are NOT re-estimated here (capstone rule).
+  recomputed_baseline: seasonal_naive
+  recorded_mae_tolerance: 0.0005   # recorded values are rounded to 3 decimals
+
+# Per-origin MAE recorded in TD2 and restored unchanged in TDo1 (prior evidence).
+td2_recorded_mae:
+  1250: {seasonal_naive: 6.143, ets: 5.065, sarima: 5.036}
+  1310: {seasonal_naive: 8.786, ets: 6.035, sarima: 6.011}
+  1370: {seasonal_naive: 6.929, ets: 7.397, sarima: 7.180}
+
+release_rule:
+  # Fixed in TD2 before TDo1: publish SARIMA only if its mean MAE <= 1.05 x best mean MAE.
+  candidate: sarima
+  max_ratio_to_best: 1.05
+  expected_decision: publish_sarima
+  fallback: ets
+
+# TDo1 interval evidence on the 42 development cases (recorded, not recomputed: needs SARIMA).
+tdo1_recorded_intervals:
+  coverage_80: 0.857
+  coverage_95: 1.0
+  mean_width_80: 23.82
+  mean_width_95: 36.43
+  per_origin_coverage_80: {1250: 0.929, 1310: 0.857, 1370: 0.786}
+  origin_1310_fit_converged: false

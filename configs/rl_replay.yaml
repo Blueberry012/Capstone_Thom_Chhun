@@ -1,0 +1,38 @@
+# Frozen public replay contract for the reinforcement-learning strand (claim RL-01).
+# Every value below was fixed in TD3/TD4/TDo2; the capstone replay only re-evaluates the frozen Q-table.
+schema_version: 1
+claim_id: RL-01
+source_sessions: [TD3, TD4, TDo2]
+
+environment:
+  environment_id: InventoryControlEnv
+  specification_path: shared/inventory_env.py
+  observation: [stock_level_0_to_8, demand_regime_low_high]
+  actions: [0, 1, 2]
+  horizon_days: 40
+
+policy_artifact:
+  path: artifacts/q_table.npy
+  sha256: 61cce1915bd5798f53c22529c9dbdca52b38c2c946a5b186e28e2d777f19738e
+  shape: [9, 2, 3]
+
+protocol:
+  # TDo2 public safety episodes: course public seeds + 200000, never used in TD4 learning.
+  public_seeds: [11, 23, 37, 51, 71]
+  seed_offset: 200000
+  policies: [random, reorder, q_learning]   # same episodes for all three policies
+  comparison_tolerance: 0.000001
+
+release_rule:
+  # Fixed in TDo2 before any controlled result.
+  fill_floor: 0.98
+  max_cost_ratio_vs_reorder: 1.05
+  fallback: reorder
+  public_replay_is_provisional: true
+
+# Per-episode results recorded in TDo2 (prior evidence), keyed by seed.
+tdo2_recorded_episodes:
+  random:     {200011: {cost: 88.95, fill: 0.808333}, 200023: {cost: 91.95, fill: 0.854167}, 200037: {cost: 70.50, fill: 0.925000}, 200051: {cost: 58.35, fill: 0.979167}, 200071: {cost: 66.90, fill: 0.875000}}
+  reorder:    {200011: {cost: 40.20, fill: 0.983333}, 200023: {cost: 44.25, fill: 0.975000}, 200037: {cost: 37.20, fill: 0.991667}, 200051: {cost: 37.05, fill: 0.991667}, 200071: {cost: 36.45, fill: 0.991667}}
+  q_learning: {200011: {cost: 39.60, fill: 0.983333}, 200023: {cost: 45.60, fill: 0.966667}, 200037: {cost: 34.80, fill: 0.991667}, 200051: {cost: 36.75, fill: 0.991667}, 200071: {cost: 34.35, fill: 0.991667}}
+recorded_fill_tolerance: 0.0000005   # recorded fills are rounded to 6 decimals

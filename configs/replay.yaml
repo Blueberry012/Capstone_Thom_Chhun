@@ -3,21 +3,30 @@ commands:
   - strand: forecasting
     frozen_replay_only: true
     changes_model_or_protocol: false
-    script_path: "REPLACE_ME_FORECAST_REPLAY_SCRIPT.py"
-    argv: ["python", "REPLACE_ME_FORECAST_REPLAY_SCRIPT.py", "--config", "REPLACE_ME_FORECAST_CONFIG.yaml", "--output", "evidence/replay/forecasting/result.json"]
+    script_path: "replay/forecast_public_replay.py"
+    argv: ["python", "replay/forecast_public_replay.py", "--config", "configs/forecast_replay.yaml", "--output", "evidence/replay/forecasting/result.json"]
     configuration_inputs:
-      - "REPLACE_ME_FORECAST_CONFIG.yaml"
+      - "configs/forecast_replay.yaml"
     data_inputs:
-      - "REPLACE_ME_FORECAST_DATA_OR_MANIFEST.csv"
+      - "shared/datasets/daily_demand_development.csv"
+      - "shared/datasets/daily_demand_future_features.csv"
+      - "artifacts/final_forecast.csv"
+      - "shared/__init__.py"
+      - "shared/data.py"
+      - "shared/forecasting.py"
     expected_output: "evidence/replay/forecasting/result.json"
   - strand: reinforcement_learning
     frozen_replay_only: true
     changes_model_or_protocol: false
-    script_path: "REPLACE_ME_RL_PUBLIC_EVALUATOR.py"
-    argv: ["python", "REPLACE_ME_RL_PUBLIC_EVALUATOR.py", "--config", "REPLACE_ME_RL_CONFIG.yaml", "--q-table", "artifacts/q_table.npy", "--output", "evidence/replay/reinforcement_learning/result.json"]
+    script_path: "replay/rl_public_evaluator.py"
+    argv: ["python", "replay/rl_public_evaluator.py", "--config", "configs/rl_replay.yaml", "--q-table", "artifacts/q_table.npy", "--output", "evidence/replay/reinforcement_learning/result.json"]
     configuration_inputs:
-      - "REPLACE_ME_RL_CONFIG.yaml"
+      - "configs/rl_replay.yaml"
     data_inputs:
-      - "REPLACE_ME_RL_ENVIRONMENT_SPEC_OR_MANIFEST.yaml"
+      - "shared/inventory_env.py"
       - "artifacts/q_table.npy"
+      - "shared/__init__.py"
+      - "shared/data.py"
+      - "shared/evaluation.py"
+      - "shared/rl.py"
     expected_output: "evidence/replay/reinforcement_learning/result.json"
