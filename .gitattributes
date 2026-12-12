@@ -1,0 +1,2 @@
+# Keep every file byte-exact: frozen artifacts and receipts are bound to SHA-256 hashes.
+* -text
