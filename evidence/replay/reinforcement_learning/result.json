@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "strand": "reinforcement_learning",
+  "claim_id": "RL-01",
+  "status": "pass",
+  "generated_at_utc": "2026-12-13T18:02:31.918068Z",
+  "scope": "public safety episodes only; the instructor hidden-batch receipt is the release evidence",
+  "learning_performed": false,
+  "policy_artifact": {
+    "path": "artifacts/q_table.npy",
+    "sha256": "61cce1915bd5798f53c22529c9dbdca52b38c2c946a5b186e28e2d777f19738e",
+    "shape": [
+      9,
+      2,
+      3
+    ]
+  },
+  "environment": {
+    "environment_id": "InventoryControlEnv",
+    "specification_path": "shared/inventory_env.py",
+    "observation": [
+      "stock_level_0_to_8",
+      "demand_regime_low_high"
+    ],
+    "actions": [
+      0,
+      1,
+      2
+    ],
+    "horizon_days": 40
+  },
+  "public_seeds": [
+    200011,
+    200023,
+    200037,
+    200051,
+    200071
+  ],
+  "aggregate": {
+    "random": {
+      "n_episodes": 5,
+      "mean_cost": 75.33,
+      "cost_ci95": [
+        57.2891,
+        93.3709
+      ],
+      "cost_std": 14.5297,
+      "mean_fill": 0.8883,
+      "fill_ci95": [
+        0.8066,
+        0.9701
+      ],
+      "min_episode_fill": 0.8083,
+      "mean_unmet_demand": 9.0,
+      "mean_stock": 2.415
+    },
+    "reorder": {
+      "n_episodes": 5,
+      "mean_cost": 39.03,
+      "cost_ci95": [
+        34.9806,
+        43.0794
+      ],
+      "cost_std": 3.2612,
+      "mean_fill": 0.9867,
+      "fill_ci95": [
+        0.9774,
+        0.9959
+      ],
+      "min_episode_fill": 0.975,
+      "mean_unmet_demand": 1.6,
+      "mean_stock": 1.015
+    },
+    "q_learning": {
+      "n_episodes": 5,
+      "mean_cost": 38.22,
+      "cost_ci95": [
+        32.4894,
+        43.9506
+      ],
+      "cost_std": 4.6153,
+      "mean_fill": 0.985,
+      "fill_ci95": [
+        0.9715,
+        0.9985
+      ],
+      "min_episode_fill": 0.9667,
+      "mean_unmet_demand": 1.8,
+      "mean_stock": 0.905
+    }
+  },
+  "paired_cost_difference_q_minus_reorder": {
+    "200011": -0.6,
+    "200023": 1.35,
+    "200037": -2.4,
+    "200051": -0.3,
+    "200071": -2.1
+  },
+  "q_learning_cheaper_episodes": 4,
+  "release_rule": {
+    "fill_floor": 0.98,
+    "q_mean_fill": 0.985,
+    "service_ok": true,
+    "cost_ratio_vs_reorder": 0.9792,
+    "max_ratio": 1.05,
+    "cost_ok": true,
+    "public_decision": "accept q_learning (empirical rule, not statistical superiority)",
+    "provisional": true,
+    "fallback": "reorder"
+  },
+  "episodes": [
+    {
+      "seed": 200011,
+      "policy": "random",
+      "episode_cost": 88.95,
+      "mean_fill_rate": 0.808333,
+      "unmet_demand": 16,
+      "mean_stock": 1.875,
+      "mean_order_quantity": 1.025
+    },
+    {
+      "seed": 200011,
+      "policy": "reorder",
+      "episode_cost": 40.2,
+      "mean_fill_rate": 0.983333,
+      "unmet_demand": 2,
+      "mean_stock": 0.825,
+      "mean_order_quantity": 1.35
+    },
+    {
+      "seed": 200011,
+      "policy": "q_learning",
+      "episode_cost": 39.6,
+      "mean_fill_rate": 0.983333,
+      "unmet_demand": 2,
+      "mean_stock": 0.775,
+      "mean_order_quantity": 1.35
+    },
+    {
+      "seed": 200023,
+      "policy": "random",
+      "episode_cost": 91.95,
+      "mean_fill_rate": 0.854167,
+      "unmet_demand": 13,
+      "mean_stock": 2.575,
+      "mean_order_quantity": 1.225
+    },
+    {
+      "seed": 200023,
+      "policy": "reorder",
+      "episode_cost": 44.25,
+      "mean_fill_rate": 0.975,
+      "unmet_demand": 3,
+      "mean_stock": 0.8,
+      "mean_order_quantity": 1.425
+    },
+    {
+      "seed": 200023,
+      "policy": "q_learning",
+      "episode_cost": 45.6,
+      "mean_fill_rate": 0.966667,
+      "unmet_demand": 4,
+      "mean_stock": 0.7,
+      "mean_order_quantity": 1.4
+    },
+    {
+      "seed": 200037,
+      "policy": "random",
+      "episode_cost": 70.5,
+      "mean_fill_rate": 0.925,
+      "unmet_demand": 6,
+      "mean_stock": 2.8,
+      "mean_order_quantity": 1.05
+    },
+    {
+      "seed": 200037,
+      "policy": "reorder",
+      "episode_cost": 37.2,
+      "mean_fill_rate": 0.991667,
+      "unmet_demand": 1,
+      "mean_stock": 1.125,
+      "mean_order_quantity": 1.15
+    },
+    {
+      "seed": 200037,
+      "policy": "q_learning",
+      "episode_cost": 34.8,
+      "mean_fill_rate": 0.991667,
+      "unmet_demand": 1,
+      "mean_stock": 0.925,
+      "mean_order_quantity": 1.15
+    },
+    {
+      "seed": 200051,
+      "policy": "random",
+      "episode_cost": 58.35,
+      "mean_fill_rate": 0.979167,
+      "unmet_demand": 2,
+      "mean_stock": 2.675,
+      "mean_order_quantity": 1.125
+    },
+    {
+      "seed": 200051,
+      "policy": "reorder",
+      "episode_cost": 37.05,
+      "mean_fill_rate": 0.991667,
+      "unmet_demand": 1,
+      "mean_stock": 1.15,
+      "mean_order_quantity": 1.125
+    },
+    {
+      "seed": 200051,
+      "policy": "q_learning",
+      "episode_cost": 36.75,
+      "mean_fill_rate": 0.991667,
+      "unmet_demand": 1,
+      "mean_stock": 1.125,
+      "mean_order_quantity": 1.125
+    },
+    {
+      "seed": 200071,
+      "policy": "random",
+      "episode_cost": 66.9,
+      "mean_fill_rate": 0.875,
+      "unmet_demand": 8,
+      "mean_stock": 2.15,
+      "mean_order_quantity": 0.95
+    },
+    {
+      "seed": 200071,
+      "policy": "reorder",
+      "episode_cost": 36.45,
+      "mean_fill_rate": 0.991667,
+      "unmet_demand": 1,
+      "mean_stock": 1.175,
+      "mean_order_quantity": 1.075
+    },
+    {
+      "seed": 200071,
+      "policy": "q_learning",
+      "episode_cost": 34.35,
+      "mean_fill_rate": 0.991667,
+      "unmet_demand": 1,
+      "mean_stock": 1.0,
+      "mean_order_quantity": 1.075
+    }
+  ],
+  "checks": [
+    {
+      "check": "q_table_path_matches_config",
+      "passed": true,
+      "detail": "artifacts/q_table.npy"
+    },
+    {
+      "check": "q_table_sha256",
+      "passed": true,
+      "detail": "61cce1915bd5798f53c22529c9dbdca52b38c2c946a5b186e28e2d777f19738e"
+    },
+    {
+      "check": "q_table_shape_and_finite",
+      "passed": true,
+      "detail": [
+        9,
+        2,
+        3
+      ]
+    },
+    {
+      "check": "episode_grid_complete",
+      "passed": true,
+      "detail": 15
+    },
+    {
+      "check": "episodes_match_tdo2_record",
+      "passed": true,
+      "detail": "15 episodes identical to TDo2"
+    }
+  ]
+}

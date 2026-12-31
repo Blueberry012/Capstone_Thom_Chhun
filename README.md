@@ -56,13 +56,13 @@ used as an RL observation and that joint controller performance was not tested.
 
 ## Pair release metadata
 
-- **Team and rotating roles:** `REPLACE_ME`
-- **Tested OS / Python / dependency lock:** `REPLACE_ME`
-- **Reference CPU / RAM:** `REPLACE_ME`
-- **Expected two-strand replay time:** `REPLACE_ME_MINUTES_AT_MOST_10`
+- **Team and rotating roles:** Thom CHHUN (415499), working alone; holds every role: forecasting owner (TD1/TD2/TDo1), RL owner (TD3/TD4/TDo2) and release owner (capstone curation). No role rotation.
+- **Tested OS / Python / dependency lock:** Windows 10 Pro 22H2 (10.0.19045) / Python 3.12.10 / `uv.lock`
+- **Reference CPU / RAM:** Intel Core i3-8130U @ 2.20GHz, 4 logical cores / 9.9 GiB
+- **Expected two-strand replay time:** under 1 minute (2.3 s measured, `evidence/quick_replay_receipt.json`)
 - **Replay outputs:** `evidence/replay/forecasting/result.json` and
   `evidence/replay/reinforcement_learning/result.json`
-- **Known failure or deviation:** `REPLACE_ME_OR_NONE`
+- **Known failure or deviation:** none in the replay; by design the forecasting replay recomputes only the seasonal-naive baseline and re-reads the recorded ETS/SARIMA MAE. Known model limitation: the SARIMA fit at origin 1310 did not converge (recorded in TDo1).
 - **Immutable release tag and commit:** `REPLACE_ME`
 
 `CONTRIBUTIONS.csv` is the only contribution format. `AI_USE_LOG.md` is the only

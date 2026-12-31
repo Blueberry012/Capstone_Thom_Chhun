@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "strand": "forecasting",
+  "claim_id": "TS-01",
+  "status": "pass",
+  "generated_at_utc": "2026-12-13T18:02:30.869068Z",
+  "scope": "public development contract only; the protected 28-day horizon is scored by the instructor receipt",
+  "estimation_performed": false,
+  "not_recomputed": "ETS/SARIMA MAE and TDo1 interval coverage need model estimation; they are re-read from configs/forecast_replay.yaml",
+  "release_artifact": {
+    "path": "artifacts/final_forecast.csv",
+    "sha256": "b828a4bec64dbee33d4dccf43dd18e8211593fbcd28751f8d0a5c161202f1246",
+    "model": "sarima_111_101_7"
+  },
+  "per_origin_mae": {
+    "1250": {
+      "seasonal_naive": 6.143,
+      "ets": 5.065,
+      "sarima": 5.036,
+      "winner": "sarima"
+    },
+    "1310": {
+      "seasonal_naive": 8.786,
+      "ets": 6.035,
+      "sarima": 6.011,
+      "winner": "sarima"
+    },
+    "1370": {
+      "seasonal_naive": 6.929,
+      "ets": 7.397,
+      "sarima": 7.18,
+      "winner": "seasonal_naive"
+    }
+  },
+  "mean_mae": {
+    "seasonal_naive": 7.286,
+    "ets": 6.1657,
+    "sarima": 6.0757
+  },
+  "release_rule": {
+    "candidate": "sarima",
+    "best_mean_mae_model": "sarima",
+    "ratio_to_best": 1.0,
+    "max_ratio": 1.05,
+    "decision": "publish_sarima",
+    "fallback": "ets"
+  },
+  "failure_periods": [
+    {
+      "origin": 1370,
+      "winner": "seasonal_naive",
+      "sarima_mae": 7.18,
+      "winner_mae": 6.929,
+      "test_window": "2026-10-02 -> 2026-10-15"
+    }
+  ],
+  "tdo1_recorded_intervals": {
+    "coverage_80": 0.857,
+    "coverage_95": 1.0,
+    "mean_width_80": 23.82,
+    "mean_width_95": 36.43,
+    "per_origin_coverage_80": {
+      "1250": 0.929,
+      "1310": 0.857,
+      "1370": 0.786
+    },
+    "origin_1310_fit_converged": false
+  },
+  "checks": [
+    {
+      "check": "development_data_sha256",
+      "passed": true,
+      "detail": "b275d65b07f447957dd01b2b2e5c0b23a7d96d9ee791b2edacfd4bfcab6e4765"
+    },
+    {
+      "check": "future_features_sha256",
+      "passed": true,
+      "detail": "7ccbb7c0b3b9baae9186dfe420bed5fb1626fd87833fc7cc39cc489df9aa0708"
+    },
+    {
+      "check": "development_time_contract",
+      "passed": true,
+      "detail": {
+        "rows": 1433,
+        "first": "2023-01-01",
+        "last": "2026-12-03",
+        "contiguous_daily": true
+      }
+    },
+    {
+      "check": "release_forecast_sha256",
+      "passed": true,
+      "detail": "b828a4bec64dbee33d4dccf43dd18e8211593fbcd28751f8d0a5c161202f1246"
+    },
+    {
+      "check": "release_columns",
+      "passed": true,
+      "detail": [
+        "date",
+        "forecast",
+        "lower_80",
+        "upper_80",
+        "lower_95",
+        "upper_95",
+        "model"
+      ]
+    },
+    {
+      "check": "release_has_no_target_column",
+      "passed": true,
+      "detail": "demand_units"
+    },
+    {
+      "check": "release_dates_match_public_horizon",
+      "passed": true,
+      "detail": {
+        "rows": 28,
+        "first": "2026-12-04",
+        "last": "2026-12-31"
+      }
+    },
+    {
+      "check": "release_intervals_finite_and_nested",
+      "passed": true,
+      "detail": {
+        "nested_rows": 28,
+        "of": 28
+      }
+    },
+    {
+      "check": "release_model_label",
+      "passed": true,
+      "detail": [
+        "sarima_111_101_7"
+      ]
+    },
+    {
+      "check": "seasonal_naive_mae_matches_td2",
+      "passed": true,
+      "detail": [
+        {
+          "origin": 1250,
+          "train_end_date": "2026-06-03",
+          "test_window": "2026-06-04 -> 2026-06-17",
+          "seasonal_naive_mae_recomputed": 6.142857,
+          "seasonal_naive_mae_td2": 6.143,
+          "matches_td2": true
+        },
+        {
+          "origin": 1310,
+          "train_end_date": "2026-08-02",
+          "test_window": "2026-08-03 -> 2026-08-16",
+          "seasonal_naive_mae_recomputed": 8.785714,
+          "seasonal_naive_mae_td2": 8.786,
+          "matches_td2": true
+        },
+        {
+          "origin": 1370,
+          "train_end_date": "2026-10-01",
+          "test_window": "2026-10-02 -> 2026-10-15",
+          "seasonal_naive_mae_recomputed": 6.928571,
+          "seasonal_naive_mae_td2": 6.929,
+          "matches_td2": true
+        }
+      ]
+    },
+    {
+      "check": "release_rule_reproduces_tdo1_decision",
+      "passed": true,
+      "detail": {
+        "ratio": 1.0,
+        "decision": "publish_sarima"
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "completed_at_utc": "2026-12-13T18:02:32.009546Z",
+  "replay_config": {
+    "bytes": 1384,
+    "path": "configs/replay.yaml",
+    "sha256": "27cd97ac51c4aa7b99a43184440cebb816d2afb490abf83ea30929050ad366bf"
+  },
+  "runner": {
+    "bytes": 13956,
+    "path": "scripts/quick_replay.py",
+    "sha256": "e41b5cc3b9a4dfe61e265c30c248e1c253cfa1adbfcefa30d105b7923bf79321"
+  },
+  "runs": [
+    {
+      "configuration_inputs": [
+        {
+          "bytes": 2243,
+          "path": "configs/forecast_replay.yaml",
+          "sha256": "705d76b2e9340ae13bf501fa9e0ed61f13c1e9f223dcad7acb465d25522951d2"
+        }
+      ],
+      "data_inputs": [
+        {
+          "bytes": 29013,
+          "path": "shared/datasets/daily_demand_development.csv",
+          "sha256": "b275d65b07f447957dd01b2b2e5c0b23a7d96d9ee791b2edacfd4bfcab6e4765"
+        },
+        {
+          "bytes": 520,
+          "path": "shared/datasets/daily_demand_future_features.csv",
+          "sha256": "7ccbb7c0b3b9baae9186dfe420bed5fb1626fd87833fc7cc39cc489df9aa0708"
+        },
+        {
+          "bytes": 3427,
+          "path": "artifacts/final_forecast.csv",
+          "sha256": "b828a4bec64dbee33d4dccf43dd18e8211593fbcd28751f8d0a5c161202f1246"
+        },
+        {
+          "bytes": 194,
+          "path": "shared/__init__.py",
+          "sha256": "de168cef107ce058426635dd80918e8f0d967d5b061d5d24498f2d0e9bd7f523"
+        },
+        {
+          "bytes": 983,
+          "path": "shared/data.py",
+          "sha256": "eeea7bcf41de244b59f2d363dd438349c9196edffbab87af2d155bf33ef11c75"
+        },
+        {
+          "bytes": 2469,
+          "path": "shared/forecasting.py",
+          "sha256": "01ec2d282310b8548d55a0e9a4059326fc678bfa6445f23bf4f7204d1a999908"
+        }
+      ],
+      "declared_argv": [
+        "python",
+        "scripts/forecast_public_replay.py",
+        "--config",
+        "configs/forecast_replay.yaml",
+        "--output",
+        "evidence/replay/forecasting/result.json"
+      ],
+      "output_after": {
+        "bytes": 4579,
+        "exists": true,
+        "inode": 281474976820223,
+        "mtime_ns": 1797184950869068800,
+        "path": "evidence/replay/forecasting/result.json",
+        "sha256": "559a0a5c1c3387690ab0dd57c2f19aa4f3653a072816c4014fb449affa98ae94"
+      },
+      "output_before": {
+        "bytes": 4579,
+        "exists": true,
+        "inode": 281474976820223,
+        "mtime_ns": 1797182139161787600,
+        "path": "evidence/replay/forecasting/result.json",
+        "sha256": "060228f275d1daf2143272e99dd3299c6b116acbbbe3d6c040fb747c4b3b9117"
+      },
+      "script": {
+        "bytes": 8322,
+        "path": "scripts/forecast_public_replay.py",
+        "sha256": "92e36edd39b388cff01c977e9ee5a44794f105ec4b701ce129e205f66f6d71bb"
+      },
+      "seconds": 1.202078,
+      "strand": "forecasting"
+    },
+    {
+      "configuration_inputs": [
+        {
+          "bytes": 1855,
+          "path": "configs/rl_replay.yaml",
+          "sha256": "fed223af2521df5621d1c4cd65c5a7ffc7f6949f67ad32eeff79147d2c73cdbc"
+        }
+      ],
+      "data_inputs": [
+        {
+          "bytes": 3723,
+          "path": "shared/inventory_env.py",
+          "sha256": "c8855fee79739cf14df1b610c60d7527785deedd25c2f40c1dfac8ac8cc91256"
+        },
+        {
+          "bytes": 560,
+          "path": "artifacts/q_table.npy",
+          "sha256": "61cce1915bd5798f53c22529c9dbdca52b38c2c946a5b186e28e2d777f19738e"
+        },
+        {
+          "bytes": 194,
+          "path": "shared/__init__.py",
+          "sha256": "de168cef107ce058426635dd80918e8f0d967d5b061d5d24498f2d0e9bd7f523"
+        },
+        {
+          "bytes": 983,
+          "path": "shared/data.py",
+          "sha256": "eeea7bcf41de244b59f2d363dd438349c9196edffbab87af2d155bf33ef11c75"
+        },
+        {
+          "bytes": 1539,
+          "path": "shared/evaluation.py",
+          "sha256": "543b2f8986545673e2ac941d48a7e713027dad148330a56aeb45f3840238f066"
+        },
+        {
+          "bytes": 3017,
+          "path": "shared/rl.py",
+          "sha256": "67876db3d589af0acbe614883813112efdb0e0b0995aaa66fbfff30af4f4ab93"
+        }
+      ],
+      "declared_argv": [
+        "python",
+        "scripts/rl_public_evaluator.py",
+        "--config",
+        "configs/rl_replay.yaml",
+        "--q-table",
+        "artifacts/q_table.npy",
+        "--output",
+        "evidence/replay/reinforcement_learning/result.json"
+      ],
+      "output_after": {
+        "bytes": 6514,
+        "exists": true,
+        "inode": 281474976820227,
+        "mtime_ns": 1797184951919068000,
+        "path": "evidence/replay/reinforcement_learning/result.json",
+        "sha256": "37039c9604943f426a4621cad73583c9a1a30586c6204fc7ad5b73b36b9f373e"
+      },
+      "output_before": {
+        "bytes": 6514,
+        "exists": true,
+        "inode": 281474976820227,
+        "mtime_ns": 1797182140261957100,
+        "path": "evidence/replay/reinforcement_learning/result.json",
+        "sha256": "5f766dbb49d7a201412116b977aaa11ff84387a4b0413a7812cf4c123e326d61"
+      },
+      "script": {
+        "bytes": 6831,
+        "path": "scripts/rl_public_evaluator.py",
+        "sha256": "ffeb8cc2c9b29659f52c4d65a3819038b40f09b9a17f3ac476b55dad9aeac2a9"
+      },
+      "seconds": 1.03512,
+      "strand": "reinforcement_learning"
+    }
+  ],
+  "schema_version": 2,
+  "started_at_utc": "2026-12-13T18:02:29.740280Z",
+  "status": "success",
+  "total_seconds": 2.252085
+}

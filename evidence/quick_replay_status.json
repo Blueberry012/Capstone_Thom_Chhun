@@ -1,0 +1,7 @@
+{
+  "completed_at_utc": "2026-12-13T18:02:32.009546Z",
+  "receipt": "evidence/quick_replay_receipt.json",
+  "receipt_sha256": "8b7de546d1b816de7391871ecaa54c968517ff8a950145acde0edf761b38d032",
+  "schema_version": 2,
+  "status": "success"
+}
